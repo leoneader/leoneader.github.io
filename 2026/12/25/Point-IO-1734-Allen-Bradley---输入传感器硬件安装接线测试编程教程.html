@@ -1,0 +1,246 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Point IO 1734 Allen Bradley - 输入传感器硬件安装接线测试编程教程 | 我的 Hexo 博客</title><meta name="author" content="leoneader"><meta name="copyright" content="leoneader"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="介绍Point IO 是分布式控制系统的关键组件。罗克韦尔自动化的这一硬件组件允许最终用户将输入和输出节点添加到现场设备附近的系统中。通过这样做，可以降低安装成本，并且在大多数情况下即使不能消除，也可以减少对多个 PLC 的需求。 从实际角度来看，Point IO 是一个硬件块，它通过 ControlNet、DeviceNet 或 EtherNet 进行通信，并将数据发送到主设备。主设备是 All">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Point IO 1734 Allen Bradley - 输入传感器硬件安装接线测试编程教程">
+<meta property="og:url" content="https://leoneader.github.io/2026/12/25/Point-IO-1734-Allen-Bradley---%E8%BE%93%E5%85%A5%E4%BC%A0%E6%84%9F%E5%99%A8%E7%A1%AC%E4%BB%B6%E5%AE%89%E8%A3%85%E6%8E%A5%E7%BA%BF%E6%B5%8B%E8%AF%95%E7%BC%96%E7%A8%8B%E6%95%99%E7%A8%8B.html">
+<meta property="og:site_name" content="我的 Hexo 博客">
+<meta property="og:description" content="介绍Point IO 是分布式控制系统的关键组件。罗克韦尔自动化的这一硬件组件允许最终用户将输入和输出节点添加到现场设备附近的系统中。通过这样做，可以降低安装成本，并且在大多数情况下即使不能消除，也可以减少对多个 PLC 的需求。 从实际角度来看，Point IO 是一个硬件块，它通过 ControlNet、DeviceNet 或 EtherNet 进行通信，并将数据发送到主设备。主设备是 All">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://leoneader.github.io/img/covers/cover-04.jpg">
+<meta property="article:published_time" content="2026-12-25T08:20:35.000Z">
+<meta property="article:modified_time" content="2026-12-25T08:21:51.508Z">
+<meta property="article:author" content="leoneader">
+<meta property="article:tag" content="博客,Hexo,GitHub Pages,Vercel,技术分享">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://leoneader.github.io/img/covers/cover-04.jpg"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Point IO 1734 Allen Bradley - 输入传感器硬件安装接线测试编程教程",
+  "url": "https://leoneader.github.io/2026/12/25/Point-IO-1734-Allen-Bradley---%E8%BE%93%E5%85%A5%E4%BC%A0%E6%84%9F%E5%99%A8%E7%A1%AC%E4%BB%B6%E5%AE%89%E8%A3%85%E6%8E%A5%E7%BA%BF%E6%B5%8B%E8%AF%95%E7%BC%96%E7%A8%8B%E6%95%99%E7%A8%8B.html",
+  "image": "https://leoneader.github.io/img/covers/cover-04.jpg",
+  "datePublished": "2026-12-25T08:20:35.000Z",
+  "dateModified": "2026-12-25T08:21:51.508Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "leoneader",
+      "url": "https://leoneader.github.io"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.ico"><link rel="canonical" href="https://leoneader.github.io/2026/12/25/Point-IO-1734-Allen-Bradley---%E8%BE%93%E5%85%A5%E4%BC%A0%E6%84%9F%E5%99%A8%E7%A1%AC%E4%BB%B6%E5%AE%89%E8%A3%85%E6%8E%A5%E7%BA%BF%E6%B5%8B%E8%AF%95%E7%BC%96%E7%A8%8B%E6%95%99%E7%A8%8B.html"><link rel="preconnect" href="//cdnjs.cloudflare.com"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.7.3"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdnjs.cloudflare.com/ajax/libs/egjs-infinitegrid/4.13.1/infinitegrid.min.js',
+    buttonText: '加载更多',
+    errorText: '画廊加载失败'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'Point IO 1734 Allen Bradley - 输入传感器硬件安装接线测试编程教程',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><meta name="generator" content="Hexo 8.0.0"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/butterfly-icon.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/index.html"><div class="headline">文章</div><div class="length-num">5</div></a><a href="/tags/index.html"><div class="headline">标签</div><div class="length-num">6</div></a><a href="/categories/index.html"><div class="headline">分类</div><div class="length-num">3</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-list"></i><span> List</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/music/index.html"><i class="fa-fw fas fa-music"></i><span> Music</span></a></li><li><a class="site-page child" href="/movies/index.html"><i class="fa-fw fas fa-video"></i><span> Movie</span></a></li></ul></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(/img/covers/cover-04.jpg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">我的 Hexo 博客</span></a><a class="nav-page-title" href="/"><span class="site-name">Point IO 1734 Allen Bradley - 输入传感器硬件安装接线测试编程教程</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-list"></i><span> List</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/music/index.html"><i class="fa-fw fas fa-music"></i><span> Music</span></a></li><li><a class="site-page child" href="/movies/index.html"><i class="fa-fw fas fa-video"></i><span> Movie</span></a></li></ul></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">Point IO 1734 Allen Bradley - 输入传感器硬件安装接线测试编程教程</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-25T08:20:35.000Z" title="发表于 2026-12-25 16:20:35">2026-12-25</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-25T08:21:51.508Z" title="更新于 2026-12-25 16:21:51">2026-12-25</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E6%8A%80%E6%9C%AF%E5%88%86%E4%BA%AB/index.html">技术分享</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><h3 id="介绍"><a href="#介绍" class="headerlink" title="介绍"></a>介绍</h3><p><strong>Point IO</strong> <strong>是分布式控制系统的关键组件</strong>。罗克韦尔自动化的这一硬件组件允许最终用户将输入和输出节点添加到现场设备附近的系统中。通过这样做，可以降低安装成本，并且在大多数情况下即使不能消除，也可以减少对多个 PLC 的需求。</p>
+<p>从实际角度来看，Point IO 是一个硬件块，它<strong>通过 ControlNet、DeviceNet</strong> <strong>或 EtherNet</strong> <strong>进行通信</strong>，并将数据发送到主设备。主设备是 Allen Bradley PLC，可以来自 ControlLogix 或 CompactLogix 系列。Point IO 平台的一个主要优点是用户可以选择所需的输入和输出卡以满足其控制系统的需求。换句话说，用户可以选择非常灵活的节点组合并节省成本。</p>
+<p>在本教程中，我们将探讨<strong>将 SICK 传感器添加</strong>到 Point IO 节点上的输入之一所需的连接。对于大多数传感器、基于继电器的输入以及基于 24VDC 的控制系统中常见的其他设备，此过程相同。</p>
+<h2 id="使用-Point-IO-硬件"><a href="#使用-Point-IO-硬件" class="headerlink" title="使用 Point IO 硬件"></a><strong>使用 Point IO</strong> <strong>硬件</strong></h2><p>在本教程中，我们假设用户已建立与 Point IO 硬件的连接。尽管您仍然可以建立与传感器的连接，但发送到 PLC 的数据需要网络连接就位。请参阅下面链接的 <a target="_blank" rel="noopener" href="https://www.solisplc.com/allen-bradley-plc-training">Allen Bradley PLC 培训</a>教程，以通过 EtherNet&#x2F;IP 设置连接。请注意，您可以根据您的基本模块选择任何其他网络。</p>
+<p><a target="_blank" rel="noopener" href="https://youtu.be/E9Sq0WPORlE">Point IO 硬件以太网设置教程</a></p>
+<p>以下是用于本教程的硬件：</p>
+<p><img src="https://tu.lym.xyz/2026/12/93fd1343f252bdfa193f50c50918fa6d.png"></p>
+<p>从左到右</p>
+<ul>
+<li>1734-AENT</li>
+<li>1734-IB8</li>
+<li>1734-IB8</li>
+<li>1734-OB8E</li>
+<li>1734-OA4</li>
+<li>1734-IA4</li>
+</ul>
+<p>我们将使用的传感器也显示在 Point IO 模块旁边。了解连接到 Point IO 节点的设备的硬件特性至关重要。未能选择匹配的设备将导致硬件损坏，这可能是永久性的。</p>
+<p>SICK 传感器的信息如上图所示，工作在 <strong>DC 10 – 30V 范围</strong>内。这意味着我们可以选择 1734-IB8 作为我们的输入卡。原因当然是我们的传感器是一个输入设备并将数据发送到卡。此外，使用时务必注意<strong>传感器是基于 PNP</strong> <strong>的设备</strong>，并且<strong>1734-IB8 卡正在下沉</strong>。这个概念经常被工程师和技术人员误解。最重要的是，大多数北美系统将采用 PNP -&gt; SINK 方案。确保您的设备正确匹配。否则，他们根本就不会一起工作。要了解您正在使用的设备类型，请参阅相应的手册和数据表。</p>
+<h2 id="将传感器连接到-Point-IO"><a href="#将传感器连接到-Point-IO" class="headerlink" title="将传感器连接到 Point IO"></a><strong>将传感器连接到 Point IO</strong></h2><p>将数字输入连接到 1734-IB8 卡非常简单。该卡具有 8 个不同的输入。每个输入都连接到底座的端子上，可以选择弹簧夹或螺丝端子。</p>
+<p>我们上面讨论的 SICK 传感器具有许多其他输入设备所共有的三个关键连接：</p>
+<ul>
+<li>24VDC 电源 | 棕线</li>
+<li>0VDC 电源 | 蓝线</li>
+<li>传感器输出 | 黑线</li>
+</ul>
+<p>尽管传感器可以由任何电源供电，但 Point IO 硬件允许用户利用某些端子为现场设备提供 24VDC 电源。这些<strong>端子位于 1734-AENT 或 1734-EP24DC 模块上</strong>。由于用于此目的的端子不多，建议在面板内添加配电端子块，以便容纳其他设备。然而，出于本教程的目的，我们可以将传感器的蓝色和棕色电线直接连接到 1734-EP24DC 电源上。</p>
+<p>最后，最重要的电线将传感器信号传送到 Point IO 硬件。请注意，实际上，传感器有两个彼此相反的离散输出。根据控制系统的需要，用户可以选择一种输出或另一种输出。对于许多设备，<strong>默认输出将在黑线上；对于某些白线将带有辅助输出</strong>。</p>
+<p><img src="https://tu.lym.xyz/2026/12/d8584627d7dde89ee95e7b8fbb4b781e.png"></p>
+<h2 id="测试点-IO-设备和-SICK-传感器"><a href="#测试点-IO-设备和-SICK-传感器" class="headerlink" title="测试点 IO 设备和 SICK 传感器"></a><strong>测试点 IO</strong> <strong>设备和 SICK 传感器</strong></h2><p>现在接线已就位，测试现场设备以及 Point IO 输入功能就变得非常容易。此步骤至关重要，必须在任何机器投入运行之前进行。传感器在现场接线错误的情况并不罕见，因为电工在短时间内连接了数千个连接，因此可能会犯错误。检查设备并确保正确的设备连接到各自的输入端至关重要。此外，从供应商处收到有缺陷或损坏的零件的情况并不少见。<strong>测试至关重要</strong>。</p>
+<p>为了测试这个特定的传感器，将反射器放置在大约 10 英寸远并阻挡光束就足够了。通过这样做，传感器应在 ON 和 OFF 状态之间转换，从而向 Point IO 卡发送正确的信号。<strong>这种转变的视觉指示可以在传感器和输入卡上看到。下图展示了这两个位置。</strong></p>
+<p><img src="https://tu.lym.xyz/2026/12/70eae048a3b5136a191be3104816a606.png"></p>
+<h2 id="Studio-和-RSLogix-5000-中的点-IO"><a href="#Studio-和-RSLogix-5000-中的点-IO" class="headerlink" title="Studio 和 RSLogix 5000 中的点 IO"></a><strong>Studio 和 RSLogix 5000 中的点 IO</strong></h2><p>此过程的最后一步是<strong>确保我们要切换的输入进入 PLC</strong> <strong>并且可以在 RSLogix &amp; Studio 5000 中看到</strong>。一旦我们定义了远程机架的模块，我们就可以导航到 PLC 范围标签，它将显示 Point IO 的当前状态。在我们的例子中，传感器应位于 PointIORack:1:1:I.0。请注意，1 代表模块内的第一个节点，0 代表该特定模块内的第一个输入。</p>
+<p>例如，如果我们将黑线连接到输入 #8 的第二个节点，则 PLC 地址应该为 PointIORack:1:2:I.7。</p>
+<p>通过再次切换传感器，我们可以观察到该特定地址上的数据在 0 和 1 之间转换。</p>
+<p><img src="https://tu.lym.xyz/2026/12/e7b7ede42f1adec52bafe14d880ee7e3.png"></p>
+<h2 id="结论"><a href="#结论" class="headerlink" title="结论"></a><strong>结论</strong></h2><p>我们已成功将 SICK 传感器集成到 Point IO 模块中。此时，其他设备可以添加到同一硬件并将数据发送到控制系统。通过利用 Point IO 平台，工程师可以节省安装成本，同时提高系统灵活性。</p>
+<p>我们集成的 SICK 传感器是一个简单的数字输入。然而，可用的 Point IO 卡不限于这种输入类型。有交流卡、模拟卡、计时器等等。请务必阅读文档并选择适合您的特定应用程序的内容。</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://leoneader.github.io">leoneader</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://leoneader.github.io/2026/12/25/Point-IO-1734-Allen-Bradley---%E8%BE%93%E5%85%A5%E4%BC%A0%E6%84%9F%E5%99%A8%E7%A1%AC%E4%BB%B6%E5%AE%89%E8%A3%85%E6%8E%A5%E7%BA%BF%E6%B5%8B%E8%AF%95%E7%BC%96%E7%A8%8B%E6%95%99%E7%A8%8B.html">https://leoneader.github.io/2026/12/25/Point-IO-1734-Allen-Bradley---%E8%BE%93%E5%85%A5%E4%BC%A0%E6%84%9F%E5%99%A8%E7%A1%AC%E4%BB%B6%E5%AE%89%E8%A3%85%E6%8E%A5%E7%BA%BF%E6%B5%8B%E8%AF%95%E7%BC%96%E7%A8%8B%E6%95%99%E7%A8%8B.html</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://leoneader.github.io" target="_blank">我的 Hexo 博客</a>！</span></div></div><div class="tag_share"><div class="post-share"><div class="social-share" data-image="/img/covers/cover-04.jpg" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/butterfly-extsrc/1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdnjs.cloudflare.com/ajax/libs/butterfly-extsrc/1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related full-width" href="/2026/12/25/%E6%B5%B7%E5%BA%B7%E5%B7%A5%E4%B8%9A%E7%9B%B8%E6%9C%BA-6-%E8%8A%AF%E7%BA%BF%E6%8E%A5%E6%B3%95.html" title="海康工业相机 6 芯线接法"><img class="cover" src="/img/covers/cover-02.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">海康工业相机 6 芯线接法</div></div><div class="info-2"><div class="info-item-1">海康面阵相机采用标准 6-pin P7 接口，这根线不仅负责电源供给，还集成了光耦隔离输入、输出、GPIO 控制等功能。别小看一根线，它可是全能选手！ 1. 接口引脚定义一览表   引脚号 线芯颜色 信号名称 I&#x2F;O 类型 功能说明    1 橙色 DC_PWR – 相机供电正极（+24V）   2 黄色 OPTO_IN 光耦输入 Line 0+ 光耦隔离输入触发   3 紫色 GPIO Line 2+（可配置） 通用输入 &#x2F; 输出口   4 蓝色 OPTO_OUT 光耦输出 Line 1+ 光耦隔离输出控制   5 绿色 OPTO_GND Line 0-&#x2F;1- 光耦信号地线   6 灰色 GND Line 2- 电源地线   特别提醒：不同厂家线芯颜色可能会不同，但引脚编号在接口上是固定的！千万不要盲猜颜色，要看准针脚号再动手！ 二、典型接线方式详解：输入信号怎么连？根据你现场使用的设备 类 型不同，输入信号也分为好几种形式。以下是几种典型的连接方案： 1. PNP 输入设备接线这种接法能保证输入逻辑稳定可靠，避免误触发。 2. NPN 输入设备接...</div></div></div></a></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/butterfly-icon.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">leoneader</div><div class="author-info-description">这是一个使用 Hexo 搭建的个人博客</div><div class="site-data"><a href="/archives/index.html"><div class="headline">文章</div><div class="length-num">5</div></a><a href="/tags/index.html"><div class="headline">标签</div><div class="length-num">6</div></a><a href="/categories/index.html"><div class="headline">分类</div><div class="length-num">3</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/xxxxxx"><i class="fab fa-github"></i><span>Follow Me</span></a></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BB%8B%E7%BB%8D"><span class="toc-number">1.</span> <span class="toc-text">介绍</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BD%BF%E7%94%A8-Point-IO-%E7%A1%AC%E4%BB%B6"><span class="toc-number"></span> <span class="toc-text">使用 Point IO 硬件</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B0%86%E4%BC%A0%E6%84%9F%E5%99%A8%E8%BF%9E%E6%8E%A5%E5%88%B0-Point-IO"><span class="toc-number"></span> <span class="toc-text">将传感器连接到 Point IO</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%B5%8B%E8%AF%95%E7%82%B9-IO-%E8%AE%BE%E5%A4%87%E5%92%8C-SICK-%E4%BC%A0%E6%84%9F%E5%99%A8"><span class="toc-number"></span> <span class="toc-text">测试点 IO 设备和 SICK 传感器</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Studio-%E5%92%8C-RSLogix-5000-%E4%B8%AD%E7%9A%84%E7%82%B9-IO"><span class="toc-number"></span> <span class="toc-text">Studio 和 RSLogix 5000 中的点 IO</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BB%93%E8%AE%BA"><span class="toc-number"></span> <span class="toc-text">结论</span></a></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/25/Point-IO-1734-Allen-Bradley---%E8%BE%93%E5%85%A5%E4%BC%A0%E6%84%9F%E5%99%A8%E7%A1%AC%E4%BB%B6%E5%AE%89%E8%A3%85%E6%8E%A5%E7%BA%BF%E6%B5%8B%E8%AF%95%E7%BC%96%E7%A8%8B%E6%95%99%E7%A8%8B.html" title="Point IO 1734 Allen Bradley - 输入传感器硬件安装接线测试编程教程"><img src="/img/covers/cover-04.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Point IO 1734 Allen Bradley - 输入传感器硬件安装接线测试编程教程"/></a><div class="content"><a class="title" href="/2026/12/25/Point-IO-1734-Allen-Bradley---%E8%BE%93%E5%85%A5%E4%BC%A0%E6%84%9F%E5%99%A8%E7%A1%AC%E4%BB%B6%E5%AE%89%E8%A3%85%E6%8E%A5%E7%BA%BF%E6%B5%8B%E8%AF%95%E7%BC%96%E7%A8%8B%E6%95%99%E7%A8%8B.html" title="Point IO 1734 Allen Bradley - 输入传感器硬件安装接线测试编程教程">Point IO 1734 Allen Bradley - 输入传感器硬件安装接线测试编程教程</a><time datetime="2026-12-25T08:20:35.000Z" title="发表于 2026-12-25 16:20:35">2026-12-25</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/25/%E6%B5%B7%E5%BA%B7%E5%B7%A5%E4%B8%9A%E7%9B%B8%E6%9C%BA-6-%E8%8A%AF%E7%BA%BF%E6%8E%A5%E6%B3%95.html" title="海康工业相机 6 芯线接法"><img src="/img/covers/cover-02.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="海康工业相机 6 芯线接法"/></a><div class="content"><a class="title" href="/2026/12/25/%E6%B5%B7%E5%BA%B7%E5%B7%A5%E4%B8%9A%E7%9B%B8%E6%9C%BA-6-%E8%8A%AF%E7%BA%BF%E6%8E%A5%E6%B3%95.html" title="海康工业相机 6 芯线接法">海康工业相机 6 芯线接法</a><time datetime="2026-12-25T02:45:02.000Z" title="发表于 2026-12-25 10:45:02">2026-12-25</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2025/11/15/%E5%9F%BA%E4%BA%8E%20Halcon%20%E7%9A%84%E7%9B%B8%E6%9C%BA%E5%9B%BE%E5%83%8F%E9%87%87%E9%9B%86%E7%B3%BB%E7%BB%9F%E8%AE%BE%E8%AE%A1%E4%B8%8E%E5%AE%9E%E7%8E%B0.html" title="基于 Halcon 的相机图像采集系统设计与实现"><img src="/img/covers/cover-05.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="基于 Halcon 的相机图像采集系统设计与实现"/></a><div class="content"><a class="title" href="/2025/11/15/%E5%9F%BA%E4%BA%8E%20Halcon%20%E7%9A%84%E7%9B%B8%E6%9C%BA%E5%9B%BE%E5%83%8F%E9%87%87%E9%9B%86%E7%B3%BB%E7%BB%9F%E8%AE%BE%E8%AE%A1%E4%B8%8E%E5%AE%9E%E7%8E%B0.html" title="基于 Halcon 的相机图像采集系统设计与实现">基于 Halcon 的相机图像采集系统设计与实现</a><time datetime="2025-11-15T02:00:00.000Z" title="发表于 2025-11-15 10:00:00">2025-11-15</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2025/10/12/HALCON%E5%B8%B8%E7%94%A8%E7%AE%97%E5%AD%90%E8%AF%A6%E8%A7%A3.html" title="HALCON常用算子详解"><img src="/img/covers/cover-01.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="HALCON常用算子详解"/></a><div class="content"><a class="title" href="/2025/10/12/HALCON%E5%B8%B8%E7%94%A8%E7%AE%97%E5%AD%90%E8%AF%A6%E8%A7%A3.html" title="HALCON常用算子详解">HALCON常用算子详解</a><time datetime="2025-10-12T02:00:00.000Z" title="发表于 2025-10-12 10:00:00">2025-10-12</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2025/10/11/Hello-Hexo.html" title="Hello Hexo!"><img src="/img/covers/cover-03.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Hello Hexo!"/></a><div class="content"><a class="title" href="/2025/10/11/Hello-Hexo.html" title="Hello Hexo!">Hello Hexo!</a><time datetime="2025-10-11T07:57:07.000Z" title="发表于 2025-10-11 15:57:07">2025-10-11</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By leoneader</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.0.0</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.3"></script><script src="/js/main.js?v=5.7.3"></script><div class="js-pjax"></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>
